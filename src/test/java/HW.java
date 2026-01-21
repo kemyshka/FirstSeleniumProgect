@@ -63,4 +63,22 @@ import java.util.List;
 
 
         }
+        @Test
+        public void findElementByCssSelector() {
+           // tag name
+            driver.findElement(By.cssSelector("h2"));
+            driver.findElement(By.cssSelector("h3"));
+            driver.findElement(By.cssSelector("strong"));
+
+            // id
+            driver.findElement(By.cssSelector("#small-searchterms"));
+            driver.findElement(By.cssSelector("#newsletter-email"));
+            driver.findElement(By.cssSelector("#vote-poll-1"));
+
+            // class name
+            driver.findElement(By.cssSelector(".topic-html-content-header"));
+            driver.findElement(By.cssSelector(".inactive"));
+            driver.findElement(By.cssSelector(".footer-poweredby"));
+            driver.findElement(By.cssSelector(".poll-display-text"));
 }
+    }
