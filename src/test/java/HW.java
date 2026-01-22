@@ -5,15 +5,10 @@ import org.testng.annotations.BeforeMethod;
 
 import java.time.Duration;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
-import java.time.Duration;
-import java.util.List;
+
 
     public class HW {
         WebDriver driver;
@@ -81,4 +76,24 @@ import java.util.List;
             driver.findElement(By.cssSelector(".footer-poweredby"));
             driver.findElement(By.cssSelector(".poll-display-text"));
 }
+
+        @Test
+        public void findElementByXPath() {
+            // tag name
+            driver.findElement(By.xpath("//h2"));
+            driver.findElement(By.xpath("//h3"));
+            driver.findElement(By.xpath("//strong"));
+
+            // id
+            driver.findElement(By.xpath("//*[@id='small-searchterms']"));
+            driver.findElement(By.xpath("//*[@id='newsletter-email']"));
+            driver.findElement(By.xpath("//*[@id='vote-poll-1']"));
+
+            // class name
+            driver.findElement(By.xpath("//*[contains(@class,'topic-html-content-header')]"));
+            driver.findElement(By.xpath("//*[contains(@class,'inactive')]"));
+            driver.findElement(By.xpath("//*[contains(@class,'footer-poweredby')]"));
+            driver.findElement(By.xpath("//*[contains(@class,'poll-display-text')]"));
+        }
+
     }

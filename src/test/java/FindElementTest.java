@@ -119,4 +119,72 @@ public class FindElementTest {
         driver.findElement(By.cssSelector(".title-container span.title")); // class + <space> + tag + class
     }
 
+     @Test
+    public void findElementByXpath(){
+        //          // some_tag or * [@attribute='value']
+         //         //tag[2]
+         //         // tag[@attribute='value1' and @attribute2='value2']
+         //         // text(); contains()
+
+         //driver.findElement(By.cssSelector("h1"));
+         driver.findElement(By.xpath("//h1"));
+
+         //driver.findElement(By.cssSelector("#city"));
+         driver.findElement(By.xpath("//input[@id='city']"));
+
+         //driver.findElement(By.cssSelector(".telephone"));
+         driver.findElement(By.xpath("//a[@class='telephone']"));
+
+         // driver.findElement(By.cssSelector("[href='/search']"));
+         // driver.findElement(By.cssSelector("[for='city']"));
+         driver.findElement(By.xpath("//a[@href='/search']"));
+         driver.findElement(By.xpath("//label[@for='city']"));
+
+         // contains -> *
+         // driver.findElement(By.cssSelector("[href*='car']"));
+         driver.findElement(By.xpath("//a[contains(@href,'car')]"));
+
+         //        start -> ^
+         //        driver.findElement(By.cssSelector("[href^='/let']"));
+         driver.findElement(By.xpath("//a[starts-with(@href,'/let')]"));
+
+         //text
+         //WebElement text = driver.findElement(By.xpath("//*[contains(text(),'This car exceeded my expectations')]"));
+         WebElement text = driver.findElement(By.xpath("//*[contains(.,'This car exceeded my expectations')]"));
+         System.out.println(text.getText());
+
+         driver.findElement(By.xpath("//span[text()=' Latest feedback from our customers ']"));
+         driver.findElement(By.xpath("//span[.=' Latest feedback from our customers ']"));
+
+         // driver.findElement(By.cssSelector("a.navigation-link[href='/search']"));// tag+class+pare
+         driver.findElement(By.xpath("//a[@class='navigation-link' and @href='/search']"));
+         //driver.findElement(By.cssSelector("div.social-networks")); // tag+class
+         driver.findElement(By.xpath("//div[@class='social-networks']"));
+
+         //driver.findElement(By.cssSelector(".logo>img"));
+         driver.findElement(By.xpath("//a[@class='logo']/img"));
+         //driver.findElement(By.cssSelector(".feedback .feedback-date"));
+         driver.findElement(By.xpath("//div[@class='feedback']//*[@class='feedback-date']"));
+     }
+
+    @Test
+    public void findElementByXpathFamily() {
+        //parent
+        driver.findElement(By.xpath("//h1/parent::*"));
+        driver.findElement(By.xpath("//h1/parent::div"));
+        driver.findElement(By.xpath("//h1/.."));
+
+        //ancestor
+        driver.findElement(By.xpath("//h1/ancestor::*"));// html
+        driver.findElement(By.xpath("//h1/ancestor::div")); //two steps above
+        driver.findElement(By.xpath("//h1/ancestor::div[2]"));//two steps above
+    }
 }
+
+//  cssSelector -> div>a        xpath -> div/a  - one step
+//  cssSelector -> div a        xpath -> div//a - one or more steps
+
+
+
+
+

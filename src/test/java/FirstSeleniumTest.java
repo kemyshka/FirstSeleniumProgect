@@ -4,32 +4,31 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
-import java.net.URL;
-
 public class FirstSeleniumTest {
+
     WebDriver driver;
-    //before -setUp
+
+    //before - setUp
     @BeforeMethod
-    public void setUp(){
-        driver=new ChromeDriver();
-        //driver.get("https://www.google.com/");//without history
-        driver.navigate().to("https://www.google.com");//with history
+    public void setUp() {
+        driver = new ChromeDriver();
+        // driver.get("https://www.google.com"); // without history
+        driver.navigate().to("https://www.google.com");// with history
         driver.navigate().back();
         driver.navigate().forward();
         driver.navigate().refresh();
-
     }
 
     //test
-@Test
-    public void openGoogle(){
-    System.out.println("Google is opened");
+    @Test
+    public void openGoogle() {
+        System.out.println("Google is opened");
+    }
 
-}
     //after - tearDown
     @AfterMethod
-    public void tearDown(){
-        driver.quit(); //all tabs & close browser
-        // driver.close
+    public void tearDown() {
+        //   driver.quit();// all tabs & close browser
+        driver.close(); // only one tab(if tab only one -> close browser)
     }
 }
