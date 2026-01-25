@@ -1,5 +1,6 @@
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
@@ -95,5 +96,57 @@ import org.testng.annotations.Test;
             driver.findElement(By.xpath("//*[contains(@class,'footer-poweredby')]"));
             driver.findElement(By.xpath("//*[contains(@class,'poll-display-text')]"));
         }
+        public class TestBase{
+            WebDriver driver;
+            @BeforeMethod
+            public void setUp(){
+                driver=new ChromeDriver();
+                driver.get("https://demowebshop.tricentis.com/");
+                driver.manage().window().maximize();
+                driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+            }
+            @AfterMethod
+            public void tearDown(){
+                if (driver != null){
+                    driver.quit();
+                }
+            }
 
+            public boolean isElementPresent(By locator) {
+                return driver.findElements(locator).size()>0;
+            }
+
+            public void type(By locator, String text) {
+                click(locator);
+                driver.findElement(locator).clear();
+                driver.findElement(locator).sendKeys(text);
+            }
+
+            public void click(By locator) {
+                driver.findElement(locator).click();
+            }
+        }
+        public class CreateAccountTests extends TestBase {
+
+            @Test
+            public void newUserRegisterPositiveTest() {
+                //click on Register link
+                click(By.cssSelector("[href='/register']"));
+                //enter First name
+                type(By.name("FirstName"),"Ekaterina");
+                //enter Last name
+                type(By.name("LastName"),"Ivanov");
+
+                //enter email
+                type(By.name("Email"),"katya123@test.com");
+                //enter password
+                type(By.name("Password"), "Qwerty123!");
+                //enter confirm password
+                type(By.name("ConfirmPassword"), "Qwerty123!");
+                //click on Registration button
+                click(By.name("register-button"));
+                //assert Sign Out button presents
+                Assert.assertTrue(isElementPresent(By.xpath("//button[.='Register']")));
+            }
+        }
     }
