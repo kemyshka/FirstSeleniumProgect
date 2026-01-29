@@ -14,7 +14,7 @@ public class ItemHelper extends BaseHelper {
     }
 
     public boolean verifyByName(String text){
-        List<WebElement> contacts=driver.findElements(By.cssSelector(""));
+        List<WebElement> contacts=driver.findElements(By.cssSelector(".product-name"));
         for (WebElement element: contacts){
              if (element.getText().contains(text))
                  return true;

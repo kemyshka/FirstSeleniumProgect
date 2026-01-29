@@ -11,7 +11,7 @@ public class UserHelper extends BaseHelper {
 
     public String newEmail() {
         int i = (int) ((System.currentTimeMillis()/1000)%3600);
-        String email = "ekaterina" + i + "@.test.com";
+        String email = "ekaterina" + i + "@test.com";
         return email;
     }
 
@@ -20,7 +20,7 @@ public class UserHelper extends BaseHelper {
     }
 
     public boolean isEmailInHeaderPresent() {
-        return isElementPresent(By.cssSelector(".header [href='/customer/info')"));
+        return isElementPresent(By.cssSelector(".header a[href='/customer/info']"));
     }
 
     public void clickOnRegisterButton() {
