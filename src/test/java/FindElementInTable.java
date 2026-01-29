@@ -2,19 +2,25 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+import java.lang.reflect.Method;
 import java.time.Duration;
+import java.util.Arrays;
 import java.util.List;
 
 public class FindElementInTable {
 
     WebDriver driver;
+    Logger logger= LoggerFactory.getLogger(FindElementInTable.class);
 
     @BeforeMethod
-    public void setUp() {
+    public void setUp(Method method, Object[] p) {
+        logger.info("Start test{} with data:{}", method.getName(), Arrays.asList(p));
         driver = new ChromeDriver();
         driver.get("https://www.w3schools.com/css/css_table.asp");
         driver.manage().window().maximize();
@@ -23,6 +29,7 @@ public class FindElementInTable {
 
     @AfterMethod
     public void tearDown() {
+
         if (driver != null) {
             driver.quit();
         }
