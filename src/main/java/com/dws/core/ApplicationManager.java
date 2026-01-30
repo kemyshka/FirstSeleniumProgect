@@ -50,4 +50,7 @@ public class ApplicationManager {
     public ItemHelper getItem() {
         return item;
     }
+    public WebDriver getDriver() {
+        return driver;
+    }
 }
